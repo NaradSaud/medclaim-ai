@@ -1,0 +1,64 @@
+version: "3.9"
+
+# ═══════════════════════════════════════════════════════════════
+#  MedClaim AI — Docker Compose
+#  Services:
+#    backend  → FastAPI + PyTorch  (port 8000)
+#    frontend → React + Nginx      (port 3000)
+#
+#  Usage:
+#    docker compose up --build          # Build & start everything
+#    docker compose up -d               # Run in background
+#    docker compose logs -f backend     # Stream backend logs
+#    docker compose down                # Stop & remove containers
+# ═══════════════════════════════════════════════════════════════
+
+services:
+
+  # ── FastAPI Backend ──────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: medclaim_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ARTIFACTS_PATH=/app/model/artifacts
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Hot-reload model artifacts without rebuilding image
+      - ./model/artifacts:/app/model/artifacts:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    networks:
+      - medclaim_net
+
+  # ── React Frontend (Nginx) ───────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # During Docker build, React talks to backend via the nginx proxy (/api)
+        # At runtime in browser, requests go to http://localhost:8000 directly
+        VITE_API_URL: http://localhost:8000
+    container_name: medclaim_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - medclaim_net
+
+networks:
+  medclaim_net:
+    driver: bridge

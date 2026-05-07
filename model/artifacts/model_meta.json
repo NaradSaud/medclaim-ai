@@ -1,0 +1,40 @@
+{
+  "input_dim": 26,
+  "feature_cols": [
+    "AGE",
+    "BENE_SEX_IDENT_CD",
+    "BENE_RACE_CD",
+    "ESRD",
+    "BENE_HI_CVRAGE_TOT_MONS",
+    "BENE_SMI_CVRAGE_TOT_MONS",
+    "BENE_HMO_CVRAGE_TOT_MONS",
+    "PLAN_CVRG_MOS_NUM",
+    "CHRONIC_COUNT",
+    "SP_ALZHDMTA",
+    "SP_CHF",
+    "SP_CHRNKIDN",
+    "SP_CNCR",
+    "SP_COPD",
+    "SP_DEPRESSN",
+    "SP_DIABETES",
+    "SP_ISCHMCHT",
+    "SP_OSTEOPRS",
+    "SP_RA_OA",
+    "SP_STRKETIA",
+    "TOTAL_REIMB",
+    "TOTAL_BENE_RES",
+    "TOTAL_PPP",
+    "LINE_NCH_PMT_AMT_1",
+    "LINE_BENE_PTB_DDCTBL_AMT_1",
+    "LINE_COINSRNC_AMT_1"
+  ],
+  "test_auc": 1.0,
+  "cost_mae": 6.92,
+  "fraud_precision": 0.98,
+  "fraud_recall": 1.0,
+  "history": {
+    "train_loss": [],
+    "val_loss": [],
+    "val_fraud_auc": []
+  }
+}

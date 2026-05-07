@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.env
+venv/
+.venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Data
+*.csv
+*.parquet
+data/
+
+# Model weights (large — store with Git LFS or separately)
+# model/artifacts/best_model.pt  ← comment out if you want to commit weights
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
